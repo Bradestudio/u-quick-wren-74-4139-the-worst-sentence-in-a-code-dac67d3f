@@ -30,6 +30,12 @@ def _validate(data):
     Rules: exactly one line (one trailing newline allowed, no other
     line breaks), 1-280 characters of text, and no invisible or
     control characters anywhere in the text.
+
+    The invisible-character rule matters because zero-width
+    characters and a stray byte-order mark are invisible in a
+    rendered line but still count toward the 280-character budget
+    and can smuggle hidden content past a human reader. Rejecting
+    them here keeps the submitted line exactly what it looks like.
     """
     text = data.decode("utf-8")
     if text.endswith("\n"):
